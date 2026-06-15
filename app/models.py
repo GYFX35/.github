@@ -106,6 +106,13 @@ class MailchimpData:
     click_rate: float # percentage
     conversions: Optional[int] = 0
 
+@dataclass
+class User:
+    """Represents a platform user for authentication and security."""
+    username: str
+    password_hash: str
+    is_authenticated: bool = False
+
 # For Phase 1, we'll manage lists of these objects globally or within app context.
 # Example:
 # affiliate_data_store: List[AffiliatePerformanceData] = []
