@@ -42,6 +42,7 @@ def create_app(test_config=None):
     app.ad_campaign_data_store = []
     app.cloud_service_data_store = []
     app.mailchimp_data_store = []
+    app.user_store = {} # username -> User object
 
     # Register blueprints
     from .routes import main_bp

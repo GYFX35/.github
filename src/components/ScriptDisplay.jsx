@@ -2,6 +2,7 @@ import React from 'react';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css'; // Import Quill styles
 import './ScriptDisplay.css';
+import SocialShare from './SocialShare';
 
 function ScriptDisplay({ scriptContent, onScriptChange }) { // Added onScriptChange for later
   if (scriptContent === null || scriptContent === undefined) { // Check for null or undefined
@@ -23,6 +24,11 @@ function ScriptDisplay({ scriptContent, onScriptChange }) { // Added onScriptCha
         className="script-content-box"
         modules={ScriptDisplay.modules} // Optional: for toolbar customization later
         formats={ScriptDisplay.formats} // Optional: for toolbar customization later
+      />
+      <SocialShare
+        title="My Generated AI Script"
+        text={scriptContent.replace(/<[^>]*>?/gm, '').substring(0, 100) + '...'}
+        url={window.location.href}
       />
     </div>
   );

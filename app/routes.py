@@ -1,5 +1,7 @@
 import io
 from flask import Blueprint, render_template, session, current_app, flash, redirect, url_for, request, jsonify
+from werkzeug.security import generate_password_hash, check_password_hash
+from .models import User
 
 # Facebook SDK imports
 from facebook_business.api import FacebookAdsApi
@@ -371,6 +373,54 @@ async def automation_route():
         return jsonify(result), 200
     except Exception as e:
         return {"error": str(e)}, 500
+
+@main_bp.route('/api/auth/signup', methods=['POST'])
+def signup():
+    data = request.get_json()
+    username = data.get('username')
+    password = data.get('password')
+    if not username or not password:
+        return {"error": "Username and password required"}, 400
+    if username in current_app.user_store:
+        return {"error": "User already exists"}, 400
+    hashed_password = generate_password_hash(password)
+    current_app.user_store[username] = User(username=username, password_hash=hashed_password)
+    return {"message": "User created successfully"}, 201
+
+@main_bp.route('/api/auth/login', methods=['POST'])
+def login():
+    data = request.get_json()
+    username = data.get('username')
+    password = data.get('password')
+    user = current_app.user_store.get(username)
+    if user and check_password_hash(user.password_hash, password):
+        session['user'] = username
+        return {"message": "Login successful", "username": username}, 200
+    return {"error": "Invalid credentials"}, 401
+
+@main_bp.route('/api/auth/logout', methods=['POST'])
+def logout():
+    session.pop('user', None)
+    return {"message": "Logout successful"}, 200
+
+@main_bp.route('/api/auth/status', methods=['GET'])
+def auth_status():
+    if 'user' in session:
+        return {"authenticated": True, "user": session['user']}, 200
+    return {"authenticated": False}, 200
+
+@main_bp.route('/api/payment-security/status', methods=['GET'])
+def payment_security_status():
+    if 'user' not in session:
+        return {"error": "Unauthorized"}, 401
+    # Mock payment security status
+    return {
+        "status": "Secure",
+        "last_audit": "2023-10-27",
+        "alerts": 0,
+        "encryption": "AES-256",
+        "pci_compliance": "Level 1"
+    }, 200
 
 @main_bp.route('/sw.js')
 def service_worker(): return current_app.send_static_file('sw.js'), 200, {'Content-Type': 'application/javascript'}
