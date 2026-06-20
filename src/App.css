@@ -1,84 +1,125 @@
-/* Basic styling for the App component */
 .App {
   text-align: center;
-  font-family: sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .app-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
-  background-color: #333;
+  padding: 1rem 10%;
+  background-color: var(--primary-color);
   color: white;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
 .nav-logo {
-  font-size: 1.5rem;
-  font-weight: bold;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .nav-button {
   background: transparent;
-  border: 1px solid white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
   cursor: pointer;
-  transition: all 0.2s;
+  font-weight: 500;
+  transition: all 0.2s ease;
 }
 
 .nav-button:hover {
   background: white;
-  color: #333;
+  color: var(--primary-color);
+  border-color: white;
 }
 
 .user-welcome {
   font-size: 0.9rem;
+  opacity: 0.9;
 }
 
 .container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  background-color: #f9f9f9;
+  max-width: 900px;
+  width: 90%;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  background-color: var(--container-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
 }
 
 h1 {
-  color: #333;
+  color: var(--primary-color);
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  letter-spacing: -0.025em;
 }
 
 .loading-message {
-  margin-top: 20px;
-  font-style: italic;
-  color: #555;
+  margin-top: 2rem;
+  font-weight: 500;
+  color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.loading-message::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--accent-color);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 .error-message {
   margin-top: 20px;
-  color: #d9534f; /* Bootstrap's danger color */
-  background-color: #f2dede;
-  border: 1px solid #ebccd1;
-  padding: 10px;
-  border-radius: 4px;
+  color: var(--error-text);
+  background-color: var(--error-bg);
+  border: 1px solid rgba(153, 27, 27, 0.2);
+  padding: 1rem;
+  border-radius: 8px;
+  font-weight: 500;
 }
 
 .submitted-topic-display {
-  margin-top: 15px;
-  padding: 10px;
-  background-color: #e7f3ff;
-  border-left: 4px solid #007bff;
+  margin-top: 2rem;
+  padding: 1rem 1.5rem;
+  background-color: #eff6ff;
+  border-radius: 8px;
+  border-left: 4px solid var(--accent-color);
+  text-align: left;
 }
 
 .submitted-topic-display p {
   margin: 0;
-  color: #004085;
+  color: var(--accent-hover);
+  font-size: 0.95rem;
+}
+
+.submitted-topic-display strong {
+  color: var(--primary-color);
 }
