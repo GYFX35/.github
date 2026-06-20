@@ -1,71 +1,96 @@
 .camera-capture-container {
-  margin: 20px 0;
-  padding: 15px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  background-color: #fcfcfc;
+  margin-bottom: 2.5rem;
+  padding: 1.5rem;
+  background-color: #f8fafc;
+  border-radius: 12px;
+  border: 2px dashed var(--border-color);
   text-align: center;
 }
 
-.camera-preview, .captured-preview {
-  margin-top: 15px;
+.camera-capture-container h3 {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.camera-button {
+  padding: 0.625rem 1.25rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.start-button {
+  background-color: white;
+  color: var(--primary-color);
+  border: 1px solid var(--border-color);
+}
+
+.start-button:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.capture-button {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.capture-button:hover {
+  background-color: var(--accent-hover);
+}
+
+.stop-button {
+  background-color: #ef4444;
+  color: white;
+  margin-left: 0.5rem;
+}
+
+.stop-button:hover {
+  background-color: #dc2626;
+}
+
+.clear-button {
+  background-color: #64748b;
+  color: white;
+  margin-top: 1rem;
+}
+
+.clear-button:hover {
+  background-color: #475569;
+}
+
+.camera-preview {
+  margin-top: 1rem;
+}
+
+.video-feed {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  background-color: #000;
+}
+
+.camera-controls {
+  margin-top: 1rem;
+}
+
+.captured-preview {
+  margin-top: 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.video-feed, .captured-image {
+.captured-image {
   width: 100%;
-  max-width: 400px;
+  max-width: 480px;
   border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  background-color: #000;
-}
-
-.camera-controls {
-  margin-top: 10px;
-  display: flex;
-  gap: 10px;
-}
-
-.camera-button {
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: background-color 0.2s;
-}
-
-.start-button {
-  background-color: #4a90e2;
-  color: white;
-}
-
-.start-button:hover {
-  background-color: #357abd;
-}
-
-.capture-button {
-  background-color: #28a745;
-  color: white;
-}
-
-.capture-button:hover {
-  background-color: #218838;
-}
-
-.stop-button, .clear-button {
-  background-color: #6c757d;
-  color: white;
-}
-
-.stop-button:hover, .clear-button:hover {
-  background-color: #5a6268;
-}
-
-.error-message {
-  color: #dc3545;
-  font-size: 0.9em;
-  margin-bottom: 10px;
+  box-shadow: var(--shadow-md);
 }

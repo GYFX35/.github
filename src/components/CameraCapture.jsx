@@ -82,7 +82,7 @@ function CameraCapture({ onCapture, onClear }) {
       )}
 
       <div style={{ display: isActive ? 'block' : 'none' }} className="camera-preview">
-        <video ref={videoRef} autoPlay playsInline muted className="video-feed" style={{ border: '5px solid red' }} />
+        <video ref={videoRef} autoPlay playsInline muted className="video-feed" />
         <div className="camera-controls">
           <button onClick={capturePhoto} className="camera-button capture-button">
             Capture Photo

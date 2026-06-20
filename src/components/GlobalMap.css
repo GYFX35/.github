@@ -1,19 +1,25 @@
 .global-map-container {
-  margin-top: 30px;
-  padding: 20px;
-  background-color: #fff;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-top: 3rem;
+  text-align: left;
 }
 
 .global-map-container h2 {
-  margin-bottom: 20px;
-  color: #333;
-  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
 }
 
-/* Ensure leaflet container has proper size */
+.map-wrapper {
+  height: 450px;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+}
+
 .leaflet-container {
-  border-radius: 8px;
-  border: 1px solid #ddd;
+  height: 100%;
+  width: 100%;
 }
